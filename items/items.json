@@ -484,7 +484,7 @@
     "stages": [
       {
         "img": "images/items/NSMB_Castle_w._Shadow.png",
-        "name": "Vanilla Star-Coin Gates",
+        "name": "No Keys Star-Coin Gates",
         "codes": "gate_mode_selector,gate_mode_vanilla"
       },
       {
@@ -497,6 +497,40 @@
         "img": "images/items/NSMBDS_Mega_Question_Block.png",
         "name": "Individual Gate Permits",
         "codes": "gate_mode_selector,gate_mode_individual"
+      }
+    ]
+  },
+  {
+    "name": "Star Coin Gate Gap",
+    "type": "progressive",
+    "allow_disabled": false,
+    "loop": true,
+    "initial_stage_idx": 4,
+    "stages": [
+      {
+        "img": "images/items/starcoin.png",
+        "name": "Gate Gap: 1",
+        "codes": "gate_gap_selector"
+      },
+      {
+        "img": "images/items/starcoin.png",
+        "name": "Gate Gap: 2",
+        "codes": "gate_gap_selector"
+      },
+      {
+        "img": "images/items/starcoin.png",
+        "name": "Gate Gap: 3",
+        "codes": "gate_gap_selector"
+      },
+      {
+        "img": "images/items/starcoin.png",
+        "name": "Gate Gap: 4",
+        "codes": "gate_gap_selector"
+      },
+      {
+        "img": "images/items/starcoin.png",
+        "name": "Gate Gap: 5",
+        "codes": "gate_gap_selector"
       }
     ]
   },

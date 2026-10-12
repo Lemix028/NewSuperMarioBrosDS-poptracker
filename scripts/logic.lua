@@ -14,13 +14,26 @@ end
 -- APWorld assigns each gate a tier. Progressive mode uses its fixed progression
 -- index; vanilla and individual modes restore the seed-specific shuffled tier.
 NSMBDS_GATE_TIERS = NSMBDS_GATE_TIERS or {}
+NSMBDS_GATE_GAP = NSMBDS_GATE_GAP or 5
+local function apIsConnected()
+    return AutoTracker
+        and AutoTracker.GetConnectionState
+        and AutoTracker:GetConnectionState("AP") > 1
+end
+
+function starCoinGateGap()
+    if apIsConnected() then return NSMBDS_GATE_GAP end
+    local selector = Tracker:FindObjectForCode("gate_gap_selector")
+    return selector and selector.CurrentStage + 1 or 5
+end
+
 for gateIndex = 1, 32 do
     local index = gateIndex
     _G["starCoinGateCost" .. index] = function()
         local coins = Tracker:FindObjectForCode("received_star_coins")
         local gate = NSMBDS_GATE_DATA and NSMBDS_GATE_DATA[index]
         local tier = NSMBDS_GATE_TIERS[index] or (gate and gate.tier) or index
-        local cost = gate and gate.cost or 5
+        local cost = starCoinGateGap()
         if coins and coins.AcquiredCount >= tier * cost then
             return 1
         end
@@ -31,12 +44,6 @@ end
 local individualGateCodes = {}
 for _, gate in ipairs(NSMBDS_GATE_DATA or {}) do
     individualGateCodes[gate.code] = true
-end
-
-local function apIsConnected()
-    return AutoTracker
-        and AutoTracker.GetConnectionState
-        and AutoTracker:GetConnectionState("AP") > 1
 end
 
 -- Offline users do not have slot data to select the seed's gate mode. Make
@@ -58,6 +65,10 @@ end
 -- PopTracker. Force a deferred-logic refresh after applying the manual mode.
 local function refreshGateLogic(code)
     selectManualGateMode(code)
+    if code == "gate_gap_selector" and apIsConnected() then
+        local selector = Tracker:FindObjectForCode(code)
+        if selector then selector.CurrentStage = NSMBDS_GATE_GAP - 1 end
+    end
     local previous = Tracker.BulkUpdate
     Tracker.BulkUpdate = true
     Tracker.BulkUpdate = previous
@@ -66,6 +77,7 @@ end
 local gateWatchCodes = {
     "received_star_coins",
     "gate_mode_selector",
+    "gate_gap_selector",
     "item_progressive_gate_pass",
 }
 for code, _ in pairs(individualGateCodes) do

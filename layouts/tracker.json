@@ -203,13 +203,14 @@
               "content": [
                 {
                   "type": "group",
-                  "header": "Gate Mode",
+                  "header": "Gate Mode & Gap",
                   "content": {
                     "type": "itemgrid",
                     "item_size": "54,54",
                     "rows": [
                       [
-                        "gate_mode_selector"
+                        "gate_mode_selector",
+                        "gate_gap_selector"
                       ]
                     ]
                   }
@@ -375,6 +376,7 @@
                       [
                         "level_randomization_mode",
                         "gate_mode_selector",
+                        "gate_gap_selector",
                         "goal_setting"
                       ]
                     ]

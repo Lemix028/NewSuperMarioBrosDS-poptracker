@@ -1,0 +1,4 @@
+-r requirements-build.txt
+numpy>=1.26
+opencv-python>=4.8
+lupa>=2.0

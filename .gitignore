@@ -6,6 +6,7 @@ __pycache__/
 .test-deps/
 .venv/
 venv/
+dev_paths.json
 data/
 locations/
 tests/

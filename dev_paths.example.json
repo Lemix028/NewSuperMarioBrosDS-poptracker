@@ -1,0 +1,5 @@
+{
+  "world_source": "../world-source",
+  "block_manifest": "data/blocksanity_manifest_composed.json",
+  "output_dir": "dist"
+}

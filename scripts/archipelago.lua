@@ -142,6 +142,13 @@ local function resetState(slotData)
     local gateModeItem = Tracker:FindObjectForCode("gate_mode_selector")
     if gateModeItem then gateModeItem.CurrentStage = math.max(0, math.min(2, gateMode)) end
 
+    local gap = slotData and slotData["star_coin_gate_gap"] or 5
+    gap = type(gap) == "number" and math.tointeger(gap) or nil
+    assert(gap and gap >= 1 and gap <= 5, "Unsupported NSMBDS Star Coin Gate Gap")
+    NSMBDS_GATE_GAP = gap
+    local gapItem = Tracker:FindObjectForCode("gate_gap_selector")
+    if gapItem then gapItem.CurrentStage = gap - 1 end
+
     local levelMode = 0
     if slotData and type(slotData["level_randomization"]) == "number" then
         levelMode = math.tointeger(slotData["level_randomization"]) or 0
