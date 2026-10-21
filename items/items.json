@@ -485,18 +485,21 @@
       {
         "img": "images/items/NSMB_Castle_w._Shadow.png",
         "name": "No Keys Star-Coin Gates",
-        "codes": "gate_mode_selector,gate_mode_vanilla"
+        "codes": "gate_mode_selector,gate_mode_vanilla",
+        "inherit_codes": false
       },
       {
         "img": "images/items/NSMB_Unused_Purple_Question_Block.png",
         "disabled_img": "images/items/NSMB_Orange_Empty_Block.png",
         "name": "Progressive Gate Passes",
-        "codes": "gate_mode_selector,gate_mode_progressive"
+        "codes": "gate_mode_selector,gate_mode_progressive",
+        "inherit_codes": false
       },
       {
         "img": "images/items/NSMBDS_Mega_Question_Block.png",
         "name": "Individual Gate Permits",
-        "codes": "gate_mode_selector,gate_mode_individual"
+        "codes": "gate_mode_selector,gate_mode_individual",
+        "inherit_codes": false
       }
     ]
   },
@@ -544,18 +547,21 @@
       {
         "img": "images/items/NSMB_Castle_w._Shadow.png",
         "name": "Vanilla Level Layout",
-        "codes": "level_randomization_mode,level_randomization_disabled"
+        "codes": "level_randomization_mode,level_randomization_disabled",
+        "inherit_codes": false
       },
       {
         "img": "images/items/NSMBDS_Mega_Question_Block.png",
         "name": "Global Level Randomization",
-        "codes": "level_randomization_mode,level_randomization_enabled,level_randomization_global"
+        "codes": "level_randomization_mode,level_randomization_enabled,level_randomization_global",
+        "inherit_codes": false
       },
       {
         "img": "images/items/NSMB_Unused_Purple_Question_Block.png",
         "disabled_img": "images/items/NSMB_Orange_Empty_Block.png",
         "name": "Within-World Level Randomization",
-        "codes": "level_randomization_mode,level_randomization_enabled,level_randomization_within_world"
+        "codes": "level_randomization_mode,level_randomization_enabled,level_randomization_within_world",
+        "inherit_codes": false
       }
     ]
   },

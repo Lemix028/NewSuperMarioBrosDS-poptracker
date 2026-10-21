@@ -16,7 +16,7 @@ installation or server connection is needed to edit and test map markers.
 
 1. Open `nsmbds-poptracker` and run `setup.bat` once to install Pillow.
 2. Run `build.bat`. The matching world source is already configured.
-3. Copy `dist/nsmbds-poptracker-0.2.2.zip` into PopTracker's `packs` folder.
+3. Copy `dist/nsmbds-poptracker-0.2.3.zip` into PopTracker's `packs` folder.
 4. Load the pack in PopTracker. You can inspect maps offline.
 
 The source snapshot stays next to the tracker folder. Do not replace
