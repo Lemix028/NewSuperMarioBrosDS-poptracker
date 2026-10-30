@@ -122,11 +122,13 @@ local function eventAccess(eventName)
 end
 
 local gateAccess
+local randomizedSlotAccess
 local function atomAccess(atom)
-    local gateRegion = atom:match("^REGION:(.+)$")
-    if gateRegion then
-        local gateIndex = (NSMBDS_GATE_REGION_INDEX or {})[gateRegion]
-        return gateIndex and gateAccess(gateIndex) or AccessibilityLevel.None
+    local region = atom:match("^REGION:(.+)$")
+    if region then
+        local gateIndex = (NSMBDS_GATE_REGION_INDEX or {})[region]
+        if gateIndex then return gateAccess(gateIndex) end
+        return randomizedSlotAccess(region)
     end
     return eventAccess(atom)
 end
@@ -225,7 +227,7 @@ gateAccess = function(gateIndex)
     return andAccess(worldAccess(worldNumber), gateAuthorization(gateIndex))
 end
 
-local function randomizedSlotAccess(actualRegion)
+randomizedSlotAccess = function(actualRegion)
     local requirement = (NSMBDS_STAGE_REQUIREMENTS or {})[actualRegion]
     if requirement == nil then
         requirement = (NSMBDS_TOAD_REQUIREMENTS or {})[actualRegion]
