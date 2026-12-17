@@ -23,24 +23,6 @@ local function autoWorldSwitchEnabled()
     return option == nil or option.Active
 end
 
-local function randomizedLevelView(world, tab)
-    if tab == "W" .. tostring(world) .. " Overworld" then
-        return world, tab
-    end
-
-    local slotName = tab:gsub("^W", "World ", 1)
-    local contentName = (NSMBDS_LEVEL_MAPPING or {})[slotName]
-    if contentName == nil then
-        return world, tab
-    end
-
-    local contentWorld = math.tointeger(tonumber(contentName:match("^World (%d+)%-")))
-    if contentWorld == nil or contentWorld < 1 or contentWorld > 8 then
-        return world, tab
-    end
-    return contentWorld, contentName:gsub("^World ", "W", 1)
-end
-
 local function activateCurrentView()
     if currentWorld ~= nil and currentTab ~= nil and autoWorldSwitchEnabled() then
         Tracker:UiHint("ActivateTab", "World " .. tostring(currentWorld))
@@ -56,7 +38,8 @@ local function observeCurrentView(value)
     if world == nil or world < 1 or world > 8 or tab == nil or tab == "" or currentView == encoded then
         return
     end
-    currentWorld, currentTab = randomizedLevelView(world, tab)
+    -- The NSMBDS client reports the loaded course or the physical overworld.
+    currentWorld, currentTab = world, tab
     currentView = encoded
     activateCurrentView()
 end
