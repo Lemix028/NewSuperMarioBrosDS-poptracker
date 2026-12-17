@@ -21,10 +21,10 @@ Run `build.bat` from this folder to regenerate the pack and create a versioned
 ZIP in `dist/` (or the configured output directory). Python 3.13 with the build dependencies must be available
 through the Windows `py` launcher.
 
-The development folder can live anywhere. Install the build dependency:
+The development folder can live anywhere. Bootstrap pip securely and install the build dependency:
 
 ```powershell
-py -3.13 -m pip install -r requirements-build.txt
+.\setup.bat
 ```
 
 Copy `dev_paths.example.json` to `dev_paths.json` and set `world_source` to

@@ -14,9 +14,9 @@ installation or server connection is needed to edit and test map markers.
 
 ## First build
 
-1. Open `nsmbds-poptracker` and run `setup.bat` once to install Pillow.
+1. Open `nsmbds-poptracker` and run `setup.bat` to update pip with a verified SHA256 hash before installing Pillow.
 2. Run `build.bat`. The matching world source is already configured.
-3. Copy `dist/nsmbds-poptracker-0.2.3.zip` into PopTracker's `packs` folder.
+3. Copy the versioned `nsmbds-poptracker-*.zip` from the configured output folder into PopTracker's `packs` folder.
 4. Load the pack in PopTracker. You can inspect maps offline.
 
 The source snapshot stays next to the tracker folder. Do not replace
@@ -52,8 +52,9 @@ Reviewed coordinates override picker coordinates, so update the matching
 reviewed entry when it already exists. The picker is for collecting points;
 it does not automatically display all existing tracker markers.
 
-After each edit, run `build.bat`, replace the ZIP in PopTracker's `packs`
-folder and reload the pack. Enable Blocksanity in the offline tracker to see
+After each edit, run `build.bat`. A rebuild of the same version overwrites the
+ZIP and its checksum in the configured output folder. Replace the ZIP in
+PopTracker's `packs` folder and reload the pack. Enable Blocksanity in the offline tracker to see
 block checks. Keep corrected source JSON files to share your changes back.
 Editing `runtime/locations.json` alone is temporary: builds regenerate it.
 
