@@ -45,7 +45,8 @@
     "name": "Grassland Tower Key",
     "type": "toggle",
     "img": "images/items/Tower_NSMB.png",
-    "codes": "item_grassland_tower_key"
+    "codes": "item_grassland_tower_key",
+    "disabled_img_mods": "grey,overlay|images/items/tower_key_lock.png"
   },
   {
     "name": "Grassland Castle Key",
@@ -57,7 +58,8 @@
     "name": "Desert Tower Key",
     "type": "toggle",
     "img": "images/items/Tower_NSMB.png",
-    "codes": "item_desert_tower_key"
+    "codes": "item_desert_tower_key",
+    "disabled_img_mods": "grey,overlay|images/items/tower_key_lock.png"
   },
   {
     "name": "Desert Castle Key",
@@ -69,7 +71,8 @@
     "name": "Tropical Tower Key",
     "type": "toggle",
     "img": "images/items/Tower_NSMB.png",
-    "codes": "item_tropical_tower_key"
+    "codes": "item_tropical_tower_key",
+    "disabled_img_mods": "grey,overlay|images/items/tower_key_lock.png"
   },
   {
     "name": "Tropical Castle Key",
@@ -81,7 +84,8 @@
     "name": "Jungle Tower Key",
     "type": "toggle",
     "img": "images/items/Tower_NSMB.png",
-    "codes": "item_jungle_tower_key"
+    "codes": "item_jungle_tower_key",
+    "disabled_img_mods": "grey,overlay|images/items/tower_key_lock.png"
   },
   {
     "name": "Jungle Castle Key",
@@ -93,7 +97,8 @@
     "name": "Glacier Tower Key",
     "type": "toggle",
     "img": "images/items/Tower_NSMB.png",
-    "codes": "item_glacier_tower_key"
+    "codes": "item_glacier_tower_key",
+    "disabled_img_mods": "grey,overlay|images/items/tower_key_lock.png"
   },
   {
     "name": "Glacier Castle Key",
@@ -105,13 +110,15 @@
     "name": "Mountain Tower 1 Key",
     "type": "toggle",
     "img": "images/items/Tower_NSMB.png",
-    "codes": "item_mountain_tower_1_key"
+    "codes": "item_mountain_tower_1_key",
+    "disabled_img_mods": "grey,overlay|images/items/tower_key_lock.png"
   },
   {
     "name": "Mountain Tower 2 Key",
     "type": "toggle",
     "img": "images/items/Tower_NSMB.png",
-    "codes": "item_mountain_tower_2_key"
+    "codes": "item_mountain_tower_2_key",
+    "disabled_img_mods": "grey,overlay|images/items/tower_key_lock.png"
   },
   {
     "name": "Mountain Castle Key",
@@ -123,7 +130,8 @@
     "name": "Sky Tower Key",
     "type": "toggle",
     "img": "images/items/Tower_NSMB.png",
-    "codes": "item_sky_tower_key"
+    "codes": "item_sky_tower_key",
+    "disabled_img_mods": "grey,overlay|images/items/tower_key_lock.png"
   },
   {
     "name": "Sky Castle Key",
@@ -135,13 +143,15 @@
     "name": "Volcano Tower 1 Key",
     "type": "toggle",
     "img": "images/items/Tower_NSMB.png",
-    "codes": "item_volcano_tower_1_key"
+    "codes": "item_volcano_tower_1_key",
+    "disabled_img_mods": "grey,overlay|images/items/tower_key_lock.png"
   },
   {
     "name": "Volcano Tower 2 Key",
     "type": "toggle",
     "img": "images/items/Tower_NSMB.png",
-    "codes": "item_volcano_tower_2_key"
+    "codes": "item_volcano_tower_2_key",
+    "disabled_img_mods": "grey,overlay|images/items/tower_key_lock.png"
   },
   {
     "name": "Volcano Castle Key",
