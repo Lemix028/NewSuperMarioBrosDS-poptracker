@@ -13,7 +13,7 @@ Offline, the Gate Gap selector sets the same interval manually. A live AP
 connection keeps the seed's value authoritative. Thresholds use total received
 Star Coins; spending coins in the game does not lower these thresholds.
 
-PopTracker 0.35.4 or newer is recommended.
+The pack requires PopTracker 0.26.0 or newer. PopTracker 0.35.4 or newer is recommended.
 
 ## Local build
 
@@ -89,6 +89,7 @@ NSMBDS world source.
 - Tracks all levels, Star Coins, blocks, bosses and Toad Houses
 - Supports progressive and individual gate permits
 - Supports world keys, optional routes and level randomization
+- Shows the assigned course and its check progress at each entrance on the world map when connected to a Level Shuffle seed
 - Opens the matching world and level map while playing
 - Can also be used as a manual tracker without an AP connection
 

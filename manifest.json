@@ -13,6 +13,6 @@
       ]
     }
   },
-  "min_poptracker_version": "0.25.6",
+  "min_poptracker_version": "0.26.0",
   "target_poptracker_version": "0.35.4"
 }

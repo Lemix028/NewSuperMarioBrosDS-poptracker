@@ -261,22 +261,34 @@ function NSMBDS_RandomizedBossAccess(contentName)
     return result
 end
 
+function levelAtEntrance(entrance, course)
+    return NSMBDS_LEVEL_MAPPING[entrance] == course
+end
+
 function NSMBDS_SetLevelMapping(mode, mapping)
-    NSMBDS_LEVEL_MAPPING = {}
-    NSMBDS_LEVEL_INVERSE = {}
+    local levelMapping = {}
+    local inverse = {}
     for _, name in ipairs(NSMBDS_LEVEL_NAMES or {}) do
-        NSMBDS_LEVEL_MAPPING[name] = name
-        NSMBDS_LEVEL_INVERSE[name] = name
+        levelMapping[name] = name
     end
     if mode ~= 0 and type(mapping) == "table" then
         for slotName, contentName in pairs(mapping) do
-            if NSMBDS_LEVEL_MAPPING[slotName] and NSMBDS_LEVEL_INVERSE[contentName] then
-                NSMBDS_LEVEL_MAPPING[slotName] = contentName
+            if levelMapping[slotName] and levelMapping[contentName] then
+                levelMapping[slotName] = contentName
             end
         end
-        for slotName, contentName in pairs(NSMBDS_LEVEL_MAPPING) do
-            NSMBDS_LEVEL_INVERSE[contentName] = slotName
-        end
+    end
+    local changed = false
+    for slotName, contentName in pairs(levelMapping) do
+        inverse[contentName] = slotName
+        changed = changed or NSMBDS_LEVEL_MAPPING[slotName] ~= contentName
+    end
+    NSMBDS_LEVEL_MAPPING = levelMapping
+    NSMBDS_LEVEL_INVERSE = inverse
+    if changed then
+        -- Lua-backed map visibility is cached, including across seeds using the same mode.
+        local revision = Tracker:FindObjectForCode("level_mapping_revision")
+        if revision then revision.Active = not revision.Active end
     end
 end
 

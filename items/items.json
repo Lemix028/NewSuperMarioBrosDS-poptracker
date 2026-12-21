@@ -692,5 +692,10 @@
     "img": "images/items/NSMBDS_Mega_Question_Block.png",
     "codes": "license_touchscreen_pocket_disabled",
     "disabled_img": "images/items/NSMB_Unused_Purple_Question_Block.png"
+  },
+  {
+    "name": "Level Mapping Revision",
+    "type": "toggle",
+    "codes": "level_mapping_revision"
   }
 ]
